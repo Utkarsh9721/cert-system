@@ -37,6 +37,13 @@ if (process.env.NODE_ENV === 'development') {
 // ================== CORS CONFIGURATION ==================
 // Update the allowedOrigins array in your server.js (around line 40)
 // ================== CORS CONFIGURATION - COMPLETE FIX ==================
+cd ~/Desktop/cert-system/backend
+
+# Edit server.js
+nano server.js
+
+# Add your Vercel URL to allowedOrigins
+# Then save (Ctrl+O, Enter, Ctrl+X)
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5173',
@@ -44,10 +51,12 @@ const allowedOrigins = [
   'https://certificatexs.netlify.app',
   'https://authentication-system-eosin.vercel.app',
   'https://authentication-system-taupe.vercel.app',
-  'https://authentication-system-phi-coral.vercel.app', // Add your current Vercel URL
+  'https://authentication-system-phi-coral.vercel.app',
   'https://authentication-system-xi.vercel.app',
   'https://authentication-system-psi.vercel.app',
   'https://authentication-system-rho.vercel.app',
+  'https://cert-system-five.vercel.app',  // ← ADD THIS (your current frontend)
+  'https://cert-system-1.onrender.com',    // ← ADD THIS (your backend itself)
   'https://blockchain-service.raiutkarsh544.workers.dev',
   process.env.FRONTEND_URL
 ].filter(Boolean);
