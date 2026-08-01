@@ -37,13 +37,7 @@ if (process.env.NODE_ENV === 'development') {
 // ================== CORS CONFIGURATION ==================
 // Update the allowedOrigins array in your server.js (around line 40)
 // ================== CORS CONFIGURATION - COMPLETE FIX ==================
-cd ~/Desktop/cert-system/backend
 
-# Edit server.js
-nano server.js
-
-# Add your Vercel URL to allowedOrigins
-# Then save (Ctrl+O, Enter, Ctrl+X)
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5173',
