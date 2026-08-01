@@ -35,8 +35,6 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 // ================== CORS CONFIGURATION ==================
-// Update the allowedOrigins array in your server.js (around line 40)
-// ================== CORS CONFIGURATION - COMPLETE FIX ==================
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5173',
@@ -44,7 +42,7 @@ const allowedOrigins = [
   'https://certificatexs.netlify.app',
   'https://authentication-system-eosin.vercel.app',
   'https://authentication-system-taupe.vercel.app',
-  'https://authentication-system-phi-coral.vercel.app', // Add your current Vercel URL
+  'https://authentication-system-phi-coral.vercel.app',
   'https://authentication-system-xi.vercel.app',
   'https://authentication-system-psi.vercel.app',
   'https://authentication-system-rho.vercel.app',
@@ -55,7 +53,6 @@ const allowedOrigins = [
 // Function to check if origin is a Vercel preview deployment
 const isVercelPreview = (origin) => {
   if (!origin) return false;
-  // Match any vercel.app subdomain
   const vercelPattern = /^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/;
   return vercelPattern.test(origin);
 };
@@ -120,6 +117,7 @@ app.options('*', (req, res) => {
     res.sendStatus(403);
   }
 });
+
 // Body parsing middleware
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
